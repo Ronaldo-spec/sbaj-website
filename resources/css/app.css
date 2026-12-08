@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT@72,600,60&family=Manrope:wght@500;600;700;800&display=swap');
 
 :root {
     --blue: #1d2775;
@@ -93,13 +93,15 @@ img {
     color: #fff;
     background: transparent;
     border-bottom: 1px solid rgba(255, 255, 255, .22);
-    transition: background .28s ease, box-shadow .28s ease;
+    transition: background .28s ease, border-color .28s ease;
 }
 
+/* Solid state is fully opaque so it joins the wave layers without a visible seam.
+   No box-shadow: a straight shadow would cut across the waves. */
 .site-header.is-scrolled,
 .site-header.is-menu-open {
-    background: rgba(29, 39, 117, .97);
-    box-shadow: 0 12px 34px rgba(4, 12, 55, .15);
+    background: var(--blue);
+    border-bottom-color: transparent;
 }
 
 .nav-shell {
@@ -113,66 +115,131 @@ img {
 }
 
 .brand {
+    --brand-size: 31px;
+    --tagline-size: calc(var(--brand-size) * .355);
+    --tagline-track: .2em;
     display: inline-flex;
     align-items: center;
     flex-shrink: 0;
-    gap: 14px;
-    font: 800 2.1rem/1.2 'Manrope', system-ui, sans-serif;
-    letter-spacing: .065em;
+    gap: 20px;
 }
 
 .brand-logo {
-    width: 78px;
-    height: 78px;
+    width: 72px;
+    height: 72px;
     flex: none;
     object-fit: contain;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .18));
+}
+
+/* Thin gold divider between the logo and the wordmark. */
+.brand-rule {
+    flex: none;
+    width: 1px;
+    height: calc(var(--brand-size) * 1.75);
+    background: linear-gradient(180deg, transparent, rgba(242, 184, 91, .95) 22%, rgba(242, 184, 91, .95) 78%, transparent);
+}
+
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Negative right margins cancel the trailing letter-spacing so both lines end flush. */
+.brand-name {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: var(--brand-size);
+    line-height: 1;
+    letter-spacing: .09em;
+    margin-right: -.09em;
+}
+
+/* Size and tracking are tuned so the tagline is as wide as the brand name. */
+.brand-tagline {
+    margin-top: calc(var(--brand-size) * .32);
+    margin-right: calc(var(--tagline-track) * -1);
+    font: 600 var(--tagline-size)/1 'DM Sans', system-ui, sans-serif;
+    letter-spacing: var(--tagline-track);
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, .8);
+}
+
+.brand-tagline em {
+    font-style: normal;
+    color: var(--accent);
 }
 
 .desktop-nav {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: clamp(14px, 1.4vw, 20px);
+    gap: clamp(0px, .4vw, 6px);
 }
 
 .desktop-nav a {
     position: relative;
-    font-family: 'Manrope', system-ui, sans-serif;
     display: inline-flex;
     align-items: center;
-    min-height: 56px;
-    font-size: 1.125rem;
-    font-weight: 700;
-    opacity: .95;
-    transition: opacity .2s;
+    min-height: 52px;
+    padding: 0 clamp(11px, 1vw, 15px);
+    font: 600 .84rem/1 'DM Sans', system-ui, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .84);
+    border-radius: 10px;
+    transition: color .35s cubic-bezier(.22, .61, .36, 1), transform .15s ease;
+}
+
+.desktop-nav a:hover,
+.desktop-nav a:focus-visible {
+    color: #fff;
+}
+
+.desktop-nav a:active {
+    transform: scale(.97);
+}
+
+.desktop-nav a:focus-visible {
+    outline-offset: 0;
 }
 
 .desktop-nav a.is-active,
 .mobile-nav a.is-active {
     color: var(--accent);
-    opacity: 1;
 }
 
-.desktop-nav a::after {
+/* Fallback underline when JavaScript is unavailable; replaced by .nav-ink otherwise. */
+.desktop-nav:not(.has-ink) a.is-active::after {
     content: '';
     position: absolute;
     left: 50%;
     bottom: 6px;
-    width: 24px;
-    height: 3px;
-    border-radius: 999px;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
     background: var(--accent);
-    transform: translateX(-50%) scaleX(0);
-    transition: transform .2s ease;
+    transform: translateX(-50%);
 }
 
-.desktop-nav a:hover::after,
-.desktop-nav a.is-active::after,
-.desktop-nav a:focus-visible::after {
-    transform: translateX(-50%) scaleX(1);
+/* One gold line that glides to the hovered, focused or active item. */
+.nav-ink {
+    position: absolute;
+    left: 0;
+    bottom: 6px;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 10px rgba(242, 184, 91, .55);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .45s cubic-bezier(.22, .61, .36, 1), width .45s cubic-bezier(.22, .61, .36, 1), opacity .2s;
 }
 
-.desktop-nav a:hover,
-.desktop-nav a:focus-visible {
+.desktop-nav.has-ink .nav-ink {
     opacity: 1;
 }
 
@@ -223,22 +290,156 @@ img {
     inset-inline: 0;
     display: flex;
     flex-direction: column;
-    padding: 12px var(--page-gutter) max(22px, env(safe-area-inset-bottom));
+    padding: 8px var(--page-gutter) max(26px, env(safe-area-inset-bottom));
     max-height: calc(100dvh - var(--header-height));
     overflow-y: auto;
     overscroll-behavior: contain;
-    background: rgba(29, 39, 117, .985);
-    box-shadow: 0 18px 30px rgba(4, 12, 55, .2);
+    background: var(--blue);
+    border-top: 1px solid rgba(255, 255, 255, .12);
 }
 
 .mobile-nav a {
+    position: relative;
     display: flex;
     align-items: center;
-    min-height: 52px;
-    padding: 10px 2px;
-    font-size: 1rem;
-    font-weight: 700;
-    border-bottom: 1px solid rgba(255, 255, 255, .16);
+    min-height: 54px;
+    padding: 10px 2px 10px 0;
+    font: 600 .86rem/1 'DM Sans', system-ui, sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .86);
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+    transition: color .3s ease, padding-left .35s cubic-bezier(.22, .61, .36, 1);
+    animation: mobile-nav-in .45s cubic-bezier(.22, .61, .36, 1) both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+.mobile-nav a:last-child {
+    border-bottom: 0;
+}
+
+/* Active item: short gold bar slides in from the left and the label shifts to make room. */
+.mobile-nav a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--accent);
+    box-shadow: 0 0 8px rgba(242, 184, 91, .5);
+    transform: translateY(-50%) scaleX(0);
+    transform-origin: left center;
+    transition: transform .35s cubic-bezier(.22, .61, .36, 1);
+}
+
+.mobile-nav a.is-active {
+    padding-left: 30px;
+}
+
+.mobile-nav a.is-active::before {
+    transform: translateY(-50%) scaleX(1);
+}
+
+.mobile-nav a:not(.is-active):hover,
+.mobile-nav a:not(.is-active):focus-visible {
+    color: #fff;
+}
+
+@keyframes mobile-nav-in {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+}
+
+/* Layered moving waves under the solid header. Each layer is a seamless SVG tile
+   moved by exactly one tile width, so the loop has no visible jump. Only transform
+   is animated, which the browser can run on the GPU. */
+.header-waves {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% - 1px);
+    height: 42px;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity .35s ease, transform .45s cubic-bezier(.22, .61, .36, 1);
+}
+
+.site-header.is-scrolled .header-waves {
+    opacity: 1;
+    transform: none;
+}
+
+.site-header.is-menu-open .header-waves {
+    opacity: 0;
+    transition-duration: .12s;
+}
+
+.header-wave-bob {
+    position: absolute;
+    inset: 0;
+    animation: header-wave-bob 5s ease-in-out infinite alternate;
+}
+
+.header-wave-bob--late {
+    animation-delay: -2.5s;
+}
+
+.header-wave {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: calc(100% + var(--wave-w));
+    background-repeat: repeat-x;
+    background-size: var(--wave-w) var(--wave-h);
+    will-change: transform;
+    animation: header-wave-flow var(--wave-t) linear infinite;
+}
+
+.header-wave--back {
+    --wave-w: 470px;
+    --wave-h: 40px;
+    --wave-t: 17s;
+    opacity: .3;
+    animation-direction: reverse;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='470' height='40' viewBox='0 0 470 40'%3E%3Cpath d='M0 0V19C65 26.8 140 38 235 38S395 10 470 19V0Z' fill='%231d2775'/%3E%3C/svg%3E");
+}
+
+.header-wave--mid {
+    --wave-w: 380px;
+    --wave-h: 34px;
+    --wave-t: 11s;
+    opacity: .55;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='380' height='34' viewBox='0 0 380 34'%3E%3Cpath d='M0 0V15C55 21.4 110 31 190 31S320 8 380 15V0Z' fill='%231d2775'/%3E%3Cpath d='M0 15C55 21.4 110 31 190 31S320 8 380 15' fill='none' stroke='%23f2b85b' stroke-opacity='.45' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+.header-wave--front {
+    --wave-w: 300px;
+    --wave-h: 26px;
+    --wave-t: 7s;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='26' viewBox='0 0 300 26'%3E%3Cpath d='M0 0V12C45 17.5 85 22 135 22S235 4 300 12V0Z' fill='%231d2775'/%3E%3Cpath d='M0 12C45 17.5 85 22 135 22S235 4 300 12' fill='none' stroke='%23f2b85b' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+@keyframes header-wave-flow {
+    to {
+        transform: translateX(calc(-1 * var(--wave-w)));
+    }
+}
+
+@keyframes header-wave-bob {
+    from {
+        transform: translateY(-2px);
+    }
+
+    to {
+        transform: translateY(2px);
+    }
 }
 
 /* Full-screen image hero — dots and captions are over the photo */
@@ -812,12 +1013,13 @@ img {
     }
 
     .brand {
-        font-size: 1.5rem;
+        --brand-size: 27px;
+        gap: 18px;
     }
 
     .brand-logo {
-        width: 70px;
-        height: 70px;
+        width: 64px;
+        height: 64px;
     }
 
     .desktop-nav {
@@ -884,18 +1086,41 @@ img {
         --page-gutter: clamp(16px, 5vw, 28px);
     }
 
+    /* Proportional scaling would make the tagline unreadably small; use a larger size
+       with tighter tracking, still matched to the brand-name width. */
     .brand {
-        font-size: 1.1rem;
-        letter-spacing: .035em;
+        --brand-size: 22px;
+        --tagline-size: 9px;
+        --tagline-track: .1em;
+        gap: 12px;
     }
 
     .brand-logo {
-        width: 48px;
-        height: 48px;
+        width: 46px;
+        height: 46px;
     }
 
     .nav-shell {
         gap: 12px;
+    }
+
+    .header-waves {
+        height: 27px;
+    }
+
+    .header-wave--back {
+        --wave-w: 300px;
+        --wave-h: 26px;
+    }
+
+    .header-wave--mid {
+        --wave-w: 242px;
+        --wave-h: 22px;
+    }
+
+    .header-wave--front {
+        --wave-w: 190px;
+        --wave-h: 17px;
     }
 
     .hero-slide img {
@@ -968,13 +1193,17 @@ img {
 
 @media (max-width: 330px) {
     .brand {
-        font-size: .8rem;
-        gap: 6px;
+        --brand-size: 17px;
+        gap: 9px;
+    }
+
+    .brand-tagline {
+        display: none;
     }
 
     .brand-logo {
-        width: 29px;
-        height: 29px;
+        width: 36px;
+        height: 36px;
     }
 
     .menu-toggle {
@@ -1003,12 +1232,17 @@ img {
     }
 
     .brand {
-        font-size: 1rem;
+        --brand-size: 18px;
+        gap: 12px;
+    }
+
+    .brand-tagline {
+        display: none;
     }
 
     .brand-logo {
-        width: 42px;
-        height: 42px;
+        width: 40px;
+        height: 40px;
     }
 
     .hero {
@@ -1118,6 +1352,13 @@ img {
     .hero-slide.is-active .hero-caption {
         opacity: 1;
         transform: none;
+    }
+
+    /* Waves stay visible but still; the global rule above would otherwise make them flicker. */
+    .header-wave,
+    .header-wave-bob,
+    .mobile-nav a {
+        animation: none;
     }
 }
 

@@ -32,15 +32,23 @@
     <header class="site-header" id="site-header">
         <div class="nav-shell">
             <a class="brand" href="#profil" aria-label="Kembali ke bagian atas">
-                <img src="{{ asset('images/logo.png') }}" alt="Logo SBAJ Farm" class="brand-logo" width="48"
-                    height="48">
-                <span>{{ $site['brand_name'] }}</span>
+                <img src="{{ asset('images/logo-384.webp') }}" alt="Logo SBAJ Farm" class="brand-logo" width="72"
+                    height="72">
+                <span class="brand-rule" aria-hidden="true"></span>
+                <span class="brand-text">
+                    <span class="brand-name">{{ $site['brand_name'] }}</span>
+                    @if (!empty($site['brand_tagline']))
+                        {{-- Inisial tiap kata diberi warna aksen agar kepanjangan SBAJ langsung terbaca. --}}
+                        <span class="brand-tagline">{!! implode(' ', array_map(fn ($word) => '<em>' . e(mb_substr($word, 0, 1)) . '</em>' . e(mb_substr($word, 1)), explode(' ', $site['brand_tagline']))) !!}</span>
+                    @endif
+                </span>
             </a>
 
             <nav class="desktop-nav" aria-label="Navigasi utama">
                 @foreach ($site['navigation'] as $item)
                     <a href="#{{ $item['target'] }}">{{ $item['label'] }}</a>
                 @endforeach
+                <span class="nav-ink" aria-hidden="true"></span>
             </nav>
 
             <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Buka menu"
@@ -48,9 +56,15 @@
                 <span></span><span></span><span></span>
             </button>
         </div>
+        {{-- Gelombang berlapis; hanya terlihat saat header berubah solid setelah scroll. --}}
+        <div class="header-waves" aria-hidden="true">
+            <span class="header-wave-bob"><span class="header-wave header-wave--back"></span></span>
+            <span class="header-wave-bob header-wave-bob--late"><span class="header-wave header-wave--mid"></span></span>
+            <span class="header-wave header-wave--front"></span>
+        </div>
         <nav class="mobile-nav" id="mobile-nav" aria-label="Navigasi mobile" hidden>
             @foreach ($site['navigation'] as $item)
-                <a href="#{{ $item['target'] }}">{{ $item['label'] }}</a>
+                <a href="#{{ $item['target'] }}" style="--i: {{ $loop->index }}">{{ $item['label'] }}</a>
             @endforeach
         </nav>
     </header>
@@ -156,7 +170,7 @@
 
         <section class="section section-light" id="galeri">
             <div class="container">
-                <img class="gallery-watermark" src="{{ asset('images/logo.png') }}" alt="" aria-hidden="true" loading="lazy">
+                <img class="gallery-watermark" src="{{ asset('images/logo-384.webp') }}" alt="" aria-hidden="true" loading="lazy">
                 <span class="eyebrow">Dokumentasi</span>
                 <div class="section-heading reveal-item">
                     <h2>Dokumentasi Kegiatan</h2>

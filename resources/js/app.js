@@ -142,11 +142,56 @@ if (toggle && mobileNav && header) {
     compactNavigation.addEventListener('change', closeMenu);
 }
 
+/* Desktop navigation: one gold line glides to the hovered/focused item and returns
+   to the active section's item. Without JavaScript a static underline is shown instead. */
+const desktopNav = document.querySelector('.desktop-nav');
+const navInk = desktopNav?.querySelector('.nav-ink');
+
+const moveInk = (link) => {
+    // offsetWidth is 0 while the desktop nav is hidden on compact screens.
+    if (!navInk || !link || !link.offsetWidth) return;
+    const width = Math.min(26, link.offsetWidth * 0.4);
+    navInk.style.width = `${width}px`;
+    navInk.style.transform = `translateX(${link.offsetLeft + (link.offsetWidth - width) / 2}px)`;
+};
+
+const activeDesktopLink = () => desktopNav?.querySelector('a.is-active') ?? desktopNav?.querySelector('a');
+
+const restInk = () => {
+    if (!desktopNav || desktopNav.matches(':hover') || desktopNav.contains(document.activeElement)) return;
+    moveInk(activeDesktopLink());
+};
+
+// Jump into place without animating, e.g. on first paint or after the layout changes.
+const placeInk = () => {
+    if (!navInk) return;
+    navInk.style.transition = 'none';
+    moveInk(activeDesktopLink());
+    void navInk.offsetWidth;
+    navInk.style.transition = '';
+};
+
+if (desktopNav && navInk) {
+    desktopNav.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('mouseenter', () => moveInk(link));
+        link.addEventListener('focus', () => moveInk(link));
+    });
+    desktopNav.addEventListener('mouseleave', () => moveInk(activeDesktopLink()));
+    desktopNav.addEventListener('focusout', () => window.setTimeout(restInk, 0));
+    window.addEventListener('resize', placeInk);
+    compactNavigation.addEventListener('change', () => window.requestAnimationFrame(placeInk));
+    document.fonts?.ready.then(placeInk);
+    placeInk();
+    desktopNav.classList.add('has-ink');
+}
+
 /* Highlight the navigation item for the section currently below the fixed header. */
 const navigationLinks = Array.from(document.querySelectorAll('.desktop-nav a[href^="#"], .mobile-nav a[href^="#"]'));
 const navigationSections = [...new Set(navigationLinks.map((link) => link.getAttribute('href').slice(1)))]
     .map((id) => document.getElementById(id))
     .filter(Boolean);
+
+let lastActiveId = null;
 
 const syncActiveNavigation = () => {
     if (!navigationSections.length) return;
@@ -165,12 +210,16 @@ const syncActiveNavigation = () => {
         activeSection = navigationSections[navigationSections.length - 1];
     }
 
+    if (activeSection.id === lastActiveId) return;
+    lastActiveId = activeSection.id;
+
     navigationLinks.forEach((link) => {
         const active = link.getAttribute('href') === `#${activeSection.id}`;
         link.classList.toggle('is-active', active);
         if (active) link.setAttribute('aria-current', 'location');
         else link.removeAttribute('aria-current');
     });
+    restInk();
 };
 
 if (navigationSections.length) {
