@@ -77,6 +77,13 @@
         </nav>
     </header>
 
+    @php
+        $waNumber = preg_replace('/\D+/', '', $site['whatsapp_number'] ?? '');
+        $waMessage = rawurlencode($site['whatsapp_message'] ?? 'Halo, saya ingin menghubungi usaha Anda.');
+        // 6281234565749 -> +62 812-3456-5749, for display only.
+        $waDisplay = preg_replace('/^62(\d{3})(\d{4})(\d+)$/', '+62 $1-$2-$3', $waNumber);
+    @endphp
+
     <main>
         <section id="profil" class="hero" data-carousel aria-label="Galeri utama usaha">
             @foreach ($site['hero_slides'] as $slide)
@@ -178,7 +185,7 @@
 
         <section class="section section-light wave-top" id="galeri">
             <div class="container">
-                <span class="eyebrow">GALERI</span>
+                <span class="eyebrow">Dokumentasi</span>
                 <div class="section-heading reveal-item">
                     <h2>Dokumentasi Kegiatan</h2>
                     <p>Foto sementara untuk menguji tampilan galeri. Bukan foto usaha klien.</p>
@@ -223,27 +230,32 @@
                     <span class="contact-label">{{ $site['brand_name'] }}</span>
                     <dl class="contact-list">
                         <dt>Nomor WhatsApp</dt>
-                        <dd>{{ !empty($site['whatsapp_number']) ? '+' . $site['whatsapp_number'] : 'Belum dikonfigurasi' }}</dd>
+                        <dd>{{ $waNumber ? $waDisplay : 'Belum dikonfigurasi' }}</dd>
                         <dt>Alamat usaha</dt>
                         <dd>Menunggu data klien</dd>
                         <dt>Jam operasional</dt>
-                        <dd>Menunggu data klien</dd>
+                        <dd>{{ ($site['business_hours'] ?? '') ?: 'Menunggu data klien' }}</dd>
                     </dl>
+                    @if ($waNumber)
+                        <a class="contact-cta" href="https://wa.me/{{ $waNumber }}?text={{ $waMessage }}"
+                            target="_blank" rel="noopener noreferrer">
+                            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+                            </svg>
+                            Chat via WhatsApp
+                        </a>
+                    @endif
                 </div>
             </div>
         </section>
     </main>
 
-    @php
-        $waNumber = preg_replace('/\D+/', '', $site['whatsapp_number'] ?? '');
-        $waMessage = rawurlencode($site['whatsapp_message'] ?? 'Halo, saya ingin menghubungi usaha Anda.');
-    @endphp
-
     {{-- Bubble ajakan + maskot kepiting (desain orisinal). Disembunyikan saat scroll dan di area hero. --}}
     @if (!empty($site['whatsapp_invite']['title']))
         <div class="wa-invite" id="wa-invite" hidden>
             <svg class="wa-crab" viewBox="0 0 100 80" aria-hidden="true" focusable="false">
-                <ellipse class="wa-crab-shadow" cx="50" cy="77" rx="24" ry="3" />
                 <g class="wa-crab-body">
                     <g class="wa-crab-legs">
                         <path d="M29 55 L18 59 L13 67" />

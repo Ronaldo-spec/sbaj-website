@@ -232,11 +232,16 @@ const navigationSections = [...new Set(navigationLinks.map((link) => link.getAtt
     .filter(Boolean);
 
 let lastActiveId = null;
+// A section picked from a link stays highlighted until the visitor scrolls on their own. Without this,
+// a short section near the end (e.g. Informasi on a tall tablet) would show the last item instead,
+// because the page cannot scroll far enough to bring it under the marker.
+let pinnedSection = null;
 
 const syncActiveNavigation = () => {
     if (!navigationSections.length) return;
 
     const headerHeight = header?.getBoundingClientRect().height ?? 0;
+    // Switch once a section's top reaches the upper third of the visible area, not only when it hits the header.
     const marker = headerHeight + (window.innerHeight - headerHeight) * 0.35;
     let activeSection = navigationSections[0];
 
@@ -249,6 +254,8 @@ const syncActiveNavigation = () => {
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
         activeSection = navigationSections[navigationSections.length - 1];
     }
+
+    if (pinnedSection) activeSection = pinnedSection;
 
     if (activeSection.id === lastActiveId) return;
     lastActiveId = activeSection.id;
@@ -270,6 +277,24 @@ if (navigationSections.length) {
         });
         navigationSections.forEach((section) => sectionObserver.observe(section));
     }
+
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href^="#"]');
+        const section = link && navigationSections.find((item) => `#${item.id}` === link.getAttribute('href'));
+        if (!section) return;
+        pinnedSection = section;
+        syncActiveNavigation();
+    });
+
+    // Any scrolling the visitor does themselves releases the pin.
+    const releasePin = () => {
+        if (!pinnedSection) return;
+        pinnedSection = null;
+        syncActiveNavigation();
+    };
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((type) =>
+        window.addEventListener(type, releasePin, { passive: true }),
+    );
 
     window.addEventListener('scroll', syncActiveNavigation, { passive: true });
     window.addEventListener('resize', syncActiveNavigation);

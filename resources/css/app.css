@@ -166,13 +166,11 @@ img {
     flex: none;
     width: 1px;
     height: calc(var(--brand-size) * 1.75);
-    background: linear-gradient(
-        180deg,
-        transparent,
-        rgba(242, 184, 91, 0.95) 22%,
-        rgba(242, 184, 91, 0.95) 78%,
-        transparent
-    );
+    background: linear-gradient(180deg,
+            transparent,
+            rgba(242, 184, 91, 0.95) 22%,
+            rgba(242, 184, 91, 0.95) 78%,
+            transparent);
 }
 
 .brand-text {
@@ -591,13 +589,11 @@ img {
 .hero-shade {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-        180deg,
-        rgba(7, 13, 38, 0.52) 0%,
-        rgba(9, 16, 45, 0.03) 36%,
-        rgba(8, 12, 33, 0.16) 55%,
-        rgba(7, 12, 32, 0.74) 100%
-    );
+    background: linear-gradient(180deg,
+            rgba(7, 13, 38, 0.52) 0%,
+            rgba(9, 16, 45, 0.03) 36%,
+            rgba(8, 12, 33, 0.16) 55%,
+            rgba(7, 12, 32, 0.74) 100%);
 }
 
 .hero-caption {
@@ -778,10 +774,8 @@ img {
     width: 24px;
     height: 8px;
     background-color: currentColor;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M1 4C4 1 7 1 12 4S20 7 23 4' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")
-        center / 100% 100% no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M1 4C4 1 7 1 12 4S20 7 23 4' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")
-        center / 100% 100% no-repeat;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M1 4C4 1 7 1 12 4S20 7 23 4' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M1 4C4 1 7 1 12 4S20 7 23 4' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
 .intro-layout {
@@ -905,7 +899,7 @@ img {
     margin-bottom: 34px;
 }
 
-.section-heading > * {
+.section-heading>* {
     min-width: 0;
 }
 
@@ -1075,9 +1069,11 @@ img {
     gap: 10px;
     margin-top: 18px;
 }
+
 .gallery-controls[hidden] {
     display: none;
 }
+
 .gallery-control {
     display: grid;
     place-items: center;
@@ -1090,6 +1086,7 @@ img {
     font-size: 1.5rem;
     cursor: pointer;
 }
+
 .gallery-control:hover,
 .gallery-control:focus-visible {
     background: var(--blue);
@@ -1105,10 +1102,12 @@ img {
         translate var(--dur) var(--ease),
         box-shadow var(--dur) var(--ease);
 }
+
 .js-reveal-ready .reveal-item:not(.is-visible) {
     opacity: 0;
     transform: translateY(24px);
 }
+
 .reveal-item.is-visible {
     opacity: 1;
     transform: none;
@@ -1170,6 +1169,8 @@ img {
     border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
+/* Label | colon | value. The label column is as wide as the longest label,
+   so every colon lines up. */
 .contact-list {
     display: grid;
     grid-template-columns: max-content minmax(0, 1fr);
@@ -1192,6 +1193,7 @@ img {
 
 .contact-list dd {
     margin: 0;
+    text-wrap: balance;
     font-weight: 700;
     color: #fff;
     overflow-wrap: anywhere;
@@ -1202,6 +1204,38 @@ img {
     font-size: 0.77rem;
     letter-spacing: 0.15em;
     font-weight: 800;
+}
+
+.contact-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    margin-top: 24px;
+    padding: 0 22px;
+    border-radius: 999px;
+    color: var(--blue);
+    background: var(--accent);
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    transition:
+        background-color var(--dur-fast) var(--ease),
+        translate var(--dur-fast) var(--ease);
+}
+
+.contact-cta svg {
+    width: 20px;
+    height: 20px;
+}
+
+.contact-cta:hover {
+    background: #f6c97f;
+}
+
+.contact-cta:active {
+    translate: 0 1px;
 }
 
 .whatsapp-fab {
@@ -1239,10 +1273,11 @@ img {
     transform: none;
 }
 
-/* WhatsApp invite: bubble + crab mascot to the left of the floating button.
+/* WhatsApp invite: bubble to the left of the floating button, crab mascot peeking over its top-right corner.
    Positions follow the button's size and offsets, which the media queries below update. */
 .wa-invite {
     --fab-size: 58px;
+    --crab-w: 58px;
     --fab-edge: max(20px, env(safe-area-inset-right));
     --fab-bottom: max(20px, env(safe-area-inset-bottom));
     position: fixed;
@@ -1285,6 +1320,7 @@ body.menu-open .wa-invite {
 
 .wa-bubble {
     position: relative;
+    z-index: 1;
     max-width: 212px;
     margin-bottom: 7px;
     background: #fff;
@@ -1386,20 +1422,17 @@ body.menu-open .wa-invite {
     height: 12px;
 }
 
-/* Crab mascot (original SVG). Sways side to side, waves its claws and blinks. */
+/* Crab mascot (original SVG). Sits behind the bubble so only its upper half (eyes, claws,
+   top of the shell) shows above the top edge. Sways side to side, waves its claws and blinks. */
 .wa-crab {
-    flex: none;
-    width: 54px;
-    height: 44px;
+    position: absolute;
+    z-index: 0;
+    top: calc(var(--crab-w) * -0.58);
+    right: 14px;
+    width: var(--crab-w);
+    height: calc(var(--crab-w) * 0.8);
     overflow: visible;
-}
-
-.wa-crab-shadow {
-    fill: var(--blue);
-    opacity: 0.14;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: crab-shadow 1.6s ease-in-out infinite alternate;
+    pointer-events: none;
 }
 
 .wa-crab-legs {
@@ -1468,16 +1501,6 @@ body.menu-open .wa-invite {
     }
 }
 
-@keyframes crab-shadow {
-    from {
-        transform: translateX(-3px) scaleX(0.92);
-    }
-
-    to {
-        transform: translateX(3px) scaleX(1.04);
-    }
-}
-
 @keyframes crab-claw {
     from {
         transform: rotate(calc(var(--claw-turn) * 6deg));
@@ -1489,6 +1512,7 @@ body.menu-open .wa-invite {
 }
 
 @keyframes crab-blink {
+
     0%,
     90%,
     100% {
@@ -1541,9 +1565,8 @@ body.menu-open .wa-invite {
         font-size: 0.73rem;
     }
 
-    .wa-crab {
-        width: 48px;
-        height: 39px;
+    .wa-invite {
+        --crab-w: 52px;
     }
 
     .menu-toggle {
@@ -1572,6 +1595,7 @@ body.menu-open .wa-invite {
 }
 
 @media (min-width: 680px) and (max-width: 1120px) {
+
     .intro-layout,
     .news-layout {
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -1691,6 +1715,7 @@ body.menu-open .wa-invite {
     #produk {
         padding-top: 32px;
     }
+
     .gallery-viewport figure {
         flex-basis: 100%;
     }
@@ -1711,6 +1736,7 @@ body.menu-open .wa-invite {
 
     .wa-invite {
         --fab-size: 54px;
+        --crab-w: 46px;
         --fab-edge: max(14px, env(safe-area-inset-right));
         --fab-bottom: max(14px, env(safe-area-inset-bottom));
     }
@@ -1759,18 +1785,6 @@ body.menu-open .wa-invite {
         width: 11px;
         height: 11px;
     }
-
-    .wa-crab {
-        width: 40px;
-        height: 32px;
-    }
-}
-
-/* Very narrow screens (below the Fold cover display): keep the message, drop the mascot. */
-@media (max-width: 335px) {
-    .wa-crab {
-        display: none;
-    }
 }
 
 @media (max-width: 420px) {
@@ -1784,12 +1798,9 @@ body.menu-open .wa-invite {
     }
 }
 
-@media (max-width: 330px) {
-    .brand {
-        --brand-size: 17px;
-        gap: 9px;
-    }
-
+/* Narrow phones and the Fold cover screen: too narrow for two columns,
+   so each contact label sits above its value. */
+@media (max-width: 379px) {
     .contact-list {
         grid-template-columns: minmax(0, 1fr);
         row-gap: 2px;
@@ -1799,10 +1810,17 @@ body.menu-open .wa-invite {
         content: none;
     }
 
-    .contact-list dd + dt {
+    .contact-list dd+dt {
         margin-top: 12px;
     }
-    
+}
+
+@media (max-width: 330px) {
+    .brand {
+        --brand-size: 17px;
+        gap: 9px;
+    }
+
     .brand-tagline {
         display: none;
     }
@@ -1943,13 +1961,11 @@ body.menu-open .wa-invite {
 
     .hero-shade {
         z-index: 2;
-        background: linear-gradient(
-            180deg,
-            rgba(7, 13, 38, 0.34) 0%,
-            rgba(9, 16, 45, 0.04) 36%,
-            rgba(8, 12, 33, 0.08) 55%,
-            rgba(7, 12, 32, 0.72) 100%
-        );
+        background: linear-gradient(180deg,
+                rgba(7, 13, 38, 0.34) 0%,
+                rgba(9, 16, 45, 0.04) 36%,
+                rgba(8, 12, 33, 0.08) 55%,
+                rgba(7, 12, 32, 0.72) 100%);
     }
 
     .hero-caption {
@@ -1962,9 +1978,11 @@ body.menu-open .wa-invite {
         opacity: 1;
         transform: none;
     }
+
     .gallery-viewport {
         scroll-behavior: auto;
     }
+
     html {
         scroll-behavior: auto;
     }
@@ -1998,25 +2016,32 @@ body.menu-open .wa-invite {
         radial-gradient(ellipse at 94% 12%, rgba(29, 39, 117, 0.09), transparent 34%),
         linear-gradient(180deg, #f8faff 0%, #f0f4fb 100%);
 }
+
 #galeri .container {
     position: relative;
 }
+
 #galeri .eyebrow {
     letter-spacing: 0.24em;
 }
+
 #galeri .section-heading h2 {
     max-width: 680px;
 }
+
 .gallery-carousel {
     position: relative;
 }
+
 .gallery-viewport {
     padding: 3px 0 8px;
 }
+
 .gallery-viewport figure {
     position: relative;
     box-shadow: 0 14px 28px rgba(17, 25, 78, 0.12);
 }
+
 .gallery-viewport figcaption {
     position: absolute;
     inset: auto 0 0;
@@ -2025,6 +2050,7 @@ body.menu-open .wa-invite {
     background: linear-gradient(0deg, rgba(9, 16, 51, 0.93), rgba(9, 16, 51, 0.65) 68%, transparent);
     border-left: 3px solid var(--accent);
 }
+
 .gallery-side {
     position: absolute;
     top: calc(50% - 22px);
@@ -2041,34 +2067,43 @@ body.menu-open .wa-invite {
     font-size: 1.8rem;
     cursor: pointer;
 }
+
 .gallery-side-prev {
     left: -24px;
 }
+
 .gallery-side-next {
     right: -24px;
 }
+
 .gallery-side:hover,
 .gallery-side:focus-visible {
     background: var(--blue);
 }
+
 .gallery-side[hidden] {
     display: none;
 }
+
 .gallery-pagination {
     margin-top: 14px;
 }
+
 @media (max-width: 679px) {
     .gallery-side-prev {
         left: -12px;
     }
+
     .gallery-side-next {
         right: -12px;
     }
+
     .gallery-side {
         width: 38px;
         height: 38px;
         font-size: 1.5rem;
     }
+
     #galeri .section-heading {
         align-items: flex-start;
     }
