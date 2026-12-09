@@ -178,8 +178,6 @@
 
         <section class="section section-light wave-top" id="galeri">
             <div class="container">
-                <img class="gallery-watermark" src="{{ asset('images/logo-384.webp') }}" alt="" aria-hidden="true"
-                    loading="lazy">
                 <span class="eyebrow">GALERI</span>
                 <div class="section-heading reveal-item">
                     <h2>Dokumentasi Kegiatan</h2>
@@ -223,11 +221,14 @@
                 </div>
                 <div class="contact-panel">
                     <span class="contact-label">{{ $site['brand_name'] }}</span>
-                    <p>Nomor WhatsApp:
-                        <strong>{{ !empty($site['whatsapp_number']) ? '+' . $site['whatsapp_number'] : 'Belum dikonfigurasi' }}</strong>
-                    </p>
-                    <p>Alamat usaha: <strong>Menunggu data klien</strong></p>
-                    <p>Jam operasional: <strong>Menunggu data klien</strong></p>
+                    <dl class="contact-list">
+                        <dt>Nomor WhatsApp</dt>
+                        <dd>{{ !empty($site['whatsapp_number']) ? '+' . $site['whatsapp_number'] : 'Belum dikonfigurasi' }}</dd>
+                        <dt>Alamat usaha</dt>
+                        <dd>Menunggu data klien</dd>
+                        <dt>Jam operasional</dt>
+                        <dd>Menunggu data klien</dd>
+                    </dl>
                 </div>
             </div>
         </section>
