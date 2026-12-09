@@ -25,15 +25,17 @@ return [
         ['label' => 'Kontak', 'target' => 'kontak'],
     ],
 
-    // Foto demonstrasi sementara; bukan dokumentasi usaha klien.
+    // Foto dokumentasi asli SBAJ Farm. Kartu galeri berbentuk persegi; 'position' menentukan bagian
+    // foto yang tetap terlihat (horizontal vertikal), misalnya '50% 20%' = bagian atas foto.
+    // Keterangan (caption) masih draf: sesuaikan dengan kegiatan yang sebenarnya.
     'gallery_images' => [
-        ['image' => 'images/hero/hero-01.webp', 'alt' => 'Ilustrasi kepiting', 'caption' => 'Visual demonstrasi kepiting'],
-        ['image' => 'images/hero/hero-02.webp', 'alt' => 'Ilustrasi area pesisir', 'caption' => 'Visual demonstrasi lingkungan budidaya'],
-        ['image' => 'images/hero/hero-03.webp', 'alt' => 'Ilustrasi penanganan kepiting', 'caption' => 'Visual demonstrasi penanganan hasil'],
-        // Tambahan sementara untuk stress-test carousel >3 item; menggunakan foto demo yang sudah tersedia.
-        ['image' => 'images/hero/hero-01.webp', 'alt' => 'Foto demonstrasi kepiting, pengujian galeri keempat', 'caption' => 'DEMO 04 — Kepiting hidup'],
-        ['image' => 'images/hero/hero-03.webp', 'alt' => 'Foto demonstrasi sortir kepiting, pengujian galeri kelima', 'caption' => 'DEMO 05 — Proses sortir'],
-        ['image' => 'images/hero/hero-02.webp', 'alt' => 'Foto demonstrasi lingkungan budidaya, pengujian galeri keenam', 'caption' => 'DEMO 06 — Persiapan pasokan'],
+        ['image' => 'images/gallery/pemeriksaan-kepiting.webp', 'alt' => 'Tim SBAJ Farm memeriksa kepiting yang sudah diikat', 'caption' => 'Pemeriksaan kepiting', 'position' => '50% 15%'],
+        ['image' => 'images/gallery/pembersihan-kepiting.webp', 'alt' => 'Anggota tim membilas kepiting dengan air mengalir di atas bak biru', 'caption' => 'Pembersihan kepiting dengan air mengalir', 'position' => '50% 30%'],
+        ['image' => 'images/gallery/kepiting-terikat-1.webp', 'alt' => 'Kepiting yang sudah diikat tali biru di dalam boks styrofoam', 'caption' => 'Kepiting yang sudah diikat', 'position' => '50% 50%'],
+        ['image' => 'images/gallery/rak-kotak-kepiting.webp', 'alt' => 'Anggota tim mengambil kepiting dari rak kotak bernomor', 'caption' => 'Pengecekan kepiting di rak kotak', 'position' => '50% 60%'],
+        ['image' => 'images/gallery/penanganan-di-boks.webp', 'alt' => 'Tiga anggota tim menangani kepiting di dalam boks styrofoam', 'caption' => 'Penanganan kepiting di boks styrofoam', 'position' => '50% 80%'],
+        ['image' => 'images/gallery/kepiting-terikat-2.webp', 'alt' => 'Kepiting terikat tali warna-warni di dalam boks styrofoam', 'caption' => 'Kepiting dalam boks', 'position' => '50% 50%'],
+        ['image' => 'images/gallery/penyortiran-kepiting.webp', 'alt' => 'Tim SBAJ Farm memilah kepiting di atas boks styrofoam', 'caption' => 'Penyortiran kepiting', 'position' => '50% 40%'],
     ],
 
     'hero_slides' => [

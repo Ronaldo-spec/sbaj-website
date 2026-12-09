@@ -128,16 +128,20 @@
 
         <section class="section section-intro" id="tentang">
             <div class="container intro-layout">
-                <div>
+                <div class="intro-copy">
                     <span class="eyebrow">Tentang Kami</span>
                     <h2>Berawal dari budidaya. Siap membangun kemitraan.</h2>
-                </div>
-                <div>
                     <p>Ini adalah contoh tampilan company profile untuk usaha budidaya dan penjualan kepiting. Profil
                         resmi, lokasi, serta deskripsi operasional akan diisi setelah memperoleh informasi dari klien.
                     </p>
                     <a class="text-link" href="#produk">Jelajahi produk <span aria-hidden="true">↗</span></a>
                 </div>
+                <figure class="intro-photo reveal-item">
+                    <img src="{{ asset('images/tim-sbaj-farm.webp') }}"
+                        alt="Empat anggota tim {{ $site['brand_name'] }} memegang kepiting di depan boks styrofoam"
+                        width="1200" height="900" loading="lazy">
+                    <figcaption>Tim {{ $site['brand_name'] }}</figcaption>
+                </figure>
             </div>
         </section>
 
@@ -189,7 +193,7 @@
                 <span class="eyebrow">Dokumentasi</span>
                 <div class="section-heading reveal-item">
                     <h2>Dokumentasi Kegiatan</h2>
-                    <p>Foto sementara untuk menguji tampilan galeri. Bukan foto usaha klien.</p>
+                    <p>Sekilas aktivitas tim {{ $site['brand_name'] }} saat menangani kepiting.</p>
                 </div>
                 <div class="gallery-carousel" data-gallery-carousel>
                     <button type="button" class="gallery-side gallery-side-prev" data-gallery-prev
@@ -197,7 +201,8 @@
                     <div class="gallery-viewport" data-gallery-viewport aria-label="Foto galeri usaha" tabindex="0">
                         @foreach ($site['gallery_images'] as $photo)
                             <figure class="reveal-item">
-                                <img src="{{ asset($photo['image']) }}" alt="{{ $photo['alt'] }}" loading="lazy">
+                                <img src="{{ asset($photo['image']) }}" alt="{{ $photo['alt'] }}" loading="lazy"
+                                    style="object-position: {{ $photo['position'] ?? '50% 50%' }}">
                                 <figcaption>{{ $photo['caption'] }}</figcaption>
                             </figure>
                         @endforeach
