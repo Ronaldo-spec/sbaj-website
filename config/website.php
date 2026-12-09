@@ -2,9 +2,16 @@
 
 return [
     'brand_name' => 'SBAJ FARM', // Ganti setelah brand klien diberikan.
-    'brand_tagline' => 'Sinergi Bapak Anak Jaya', // Kepanjangan SBAJ, sesuai teks pada logo. Kosongkan untuk menyembunyikan.
+    // Kepanjangan SBAJ, sesuai teks pada logo. Kosongkan untuk menyembunyikan.
+    'brand_tagline' => 'Sinergi Bapak Anak Jaya',
     'whatsapp_number' => '', // Format internasional: 628xxxxxxxxxx, tanpa +.
     'whatsapp_message' => 'Halo, saya melihat website Anda dan ingin bertanya mengenai pasokan kepiting.',
+
+    // Bubble ajakan di samping tombol WhatsApp. Kosongkan 'title' untuk mematikan bubble.
+    'whatsapp_invite' => [
+        'title' => 'Yuk, hubungi kami!',
+        'text' => 'Tanya soal pasokan kepiting, gratis kok.',
+    ],
 
     'navigation' => [
         ['label' => 'Profil', 'target' => 'profil'],

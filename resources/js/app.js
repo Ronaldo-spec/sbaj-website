@@ -45,8 +45,9 @@ if (carousel) {
             document.hidden ||
             !carouselVisible ||
             pointerInside ||
-            carousel.contains(document.activeElement) && document.activeElement !== document.body
-        ) return;
+            (carousel.contains(document.activeElement) && document.activeElement !== document.body)
+        )
+            return;
         intervalId = window.setInterval(() => showSlide(activeIndex + 1), INTERVAL_MS);
     };
 
@@ -58,34 +59,53 @@ if (carousel) {
     });
 
     /* A horizontal swipe changes slides; a vertical gesture still scrolls the page. */
-    carousel.addEventListener('touchstart', (event) => {
-        if (event.touches.length !== 1) return;
-        touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
-    }, { passive: true });
+    carousel.addEventListener(
+        'touchstart',
+        (event) => {
+            if (event.touches.length !== 1) return;
+            touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY };
+        },
+        { passive: true },
+    );
 
-    carousel.addEventListener('touchend', (event) => {
-        if (!touchStart || !event.changedTouches.length) return;
-        const dx = event.changedTouches[0].clientX - touchStart.x;
-        const dy = event.changedTouches[0].clientY - touchStart.y;
+    carousel.addEventListener(
+        'touchend',
+        (event) => {
+            if (!touchStart || !event.changedTouches.length) return;
+            const dx = event.changedTouches[0].clientX - touchStart.x;
+            const dy = event.changedTouches[0].clientY - touchStart.y;
+            touchStart = null;
+            if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+            showSlide(activeIndex + (dx < 0 ? 1 : -1));
+            startAutoSlide();
+        },
+        { passive: true },
+    );
+
+    carousel.addEventListener('touchcancel', () => {
         touchStart = null;
-        if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
-        showSlide(activeIndex + (dx < 0 ? 1 : -1));
+    });
+    carousel.addEventListener('mouseenter', () => {
+        pointerInside = true;
+        stopAutoSlide();
+    });
+    carousel.addEventListener('mouseleave', () => {
+        pointerInside = false;
         startAutoSlide();
-    }, { passive: true });
-
-    carousel.addEventListener('touchcancel', () => { touchStart = null; });
-    carousel.addEventListener('mouseenter', () => { pointerInside = true; stopAutoSlide(); });
-    carousel.addEventListener('mouseleave', () => { pointerInside = false; startAutoSlide(); });
+    });
     carousel.addEventListener('focusin', stopAutoSlide);
     carousel.addEventListener('focusout', () => window.requestAnimationFrame(startAutoSlide));
     document.addEventListener('visibilitychange', startAutoSlide);
     reducedMotion.addEventListener('change', startAutoSlide);
 
     if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(([entry]) => {
-            carouselVisible = entry.isIntersecting;
-            startAutoSlide();
-        }, { threshold: 0.1 });
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                carouselVisible = entry.isIntersecting;
+                startAutoSlide();
+            },
+            { threshold: 0.1 },
+        );
         observer.observe(carousel);
     }
     startAutoSlide();
@@ -97,10 +117,30 @@ const toggle = document.getElementById('menu-toggle');
 const mobileNav = document.getElementById('mobile-nav');
 const compactNavigation = window.matchMedia('(max-width: 1120px)');
 
+// Sections marked data-header-tone="deep" share the header's colour; while one sits
+// under the header's lower edge (where the waves are), the header switches tone.
+const toneSections = Array.from(document.querySelectorAll('[data-header-tone]'));
+let headerFrame = null;
+
 const syncHeader = () => {
-    header?.classList.toggle('is-scrolled', window.scrollY > 30);
+    headerFrame = null;
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 30);
+
+    const waveLine = header.getBoundingClientRect().bottom + 16;
+    const toneSection = toneSections.find((section) => {
+        const rect = section.getBoundingClientRect();
+        return rect.top <= waveLine && rect.bottom > waveLine;
+    });
+    const tone = toneSection?.dataset.headerTone;
+    if (tone) header.dataset.tone = tone;
+    else delete header.dataset.tone;
 };
-window.addEventListener('scroll', syncHeader, { passive: true });
+const requestHeaderSync = () => {
+    if (headerFrame === null) headerFrame = window.requestAnimationFrame(syncHeader);
+};
+window.addEventListener('scroll', requestHeaderSync, { passive: true });
+window.addEventListener('resize', requestHeaderSync);
 syncHeader();
 
 if (toggle && mobileNav && header) {
@@ -269,7 +309,7 @@ if (gallery) {
         originals.forEach((item) => viewport.appendChild(clone(item)));
     }
     const slides = Array.from(viewport.querySelectorAll('figure'));
-    const logicalIndex = () => count ? ((position % count) + count) % count : 0;
+    const logicalIndex = () => (count ? ((position % count) + count) % count : 0);
     const visibleCount = () => {
         if (!slides.length) return 0;
         const gap = parseFloat(getComputedStyle(viewport).columnGap) || 0;
@@ -277,8 +317,8 @@ if (gallery) {
         return width > 0 ? Math.max(1, Math.round((viewport.clientWidth + gap) / (width + gap))) : 1;
     };
     const enabled = () => count > visibleCount();
-    const slideLeft = (i) => slides[i].getBoundingClientRect().left
-        - viewport.getBoundingClientRect().left + viewport.scrollLeft;
+    const slideLeft = (i) =>
+        slides[i].getBoundingClientRect().left - viewport.getBoundingClientRect().left + viewport.scrollLeft;
     const stop = () => {
         if (timer !== null) clearInterval(timer);
         timer = null;
@@ -323,8 +363,8 @@ if (gallery) {
     };
     const start = () => {
         stop();
-        if (!enabled() || !visible || document.hidden || reducedMotion.matches ||
-            dragging || keyboardInteracting) return;
+        if (!enabled() || !visible || document.hidden || reducedMotion.matches || dragging || keyboardInteracting)
+            return;
         timer = setInterval(() => goTo(position + 1), INTERVAL_MS);
     };
     const refresh = () => {
@@ -338,7 +378,10 @@ if (gallery) {
                 dot.type = 'button';
                 dot.className = 'gallery-dot';
                 dot.setAttribute('aria-label', `Tampilkan foto galeri ${i + 1}`);
-                dot.addEventListener('click', () => { goTo(count + i); start(); });
+                dot.addEventListener('click', () => {
+                    goTo(count + i);
+                    start();
+                });
                 pagination.appendChild(dot);
             }
         }
@@ -346,38 +389,65 @@ if (gallery) {
         start();
     };
 
-    previous.addEventListener('click', () => { goTo(position - 1); start(); });
-    next.addEventListener('click', () => { goTo(position + 1); start(); });
-    viewport.addEventListener('scroll', () => {
-        if (repositioning || !enabled()) return;
-        const gap = parseFloat(getComputedStyle(viewport).columnGap) || 0;
-        const step = slides[0].getBoundingClientRect().width + gap;
-        if (step > 0) {
-            position = Math.max(0, Math.min(slides.length - 1, Math.round(viewport.scrollLeft / step)));
-            updateDots();
-        }
-        clearTimeout(settleTimer);
-        settleTimer = setTimeout(settle, 200);
-    }, { passive: true });
+    previous.addEventListener('click', () => {
+        goTo(position - 1);
+        start();
+    });
+    next.addEventListener('click', () => {
+        goTo(position + 1);
+        start();
+    });
+    viewport.addEventListener(
+        'scroll',
+        () => {
+            if (repositioning || !enabled()) return;
+            const gap = parseFloat(getComputedStyle(viewport).columnGap) || 0;
+            const step = slides[0].getBoundingClientRect().width + gap;
+            if (step > 0) {
+                position = Math.max(0, Math.min(slides.length - 1, Math.round(viewport.scrollLeft / step)));
+                updateDots();
+            }
+            clearTimeout(settleTimer);
+            settleTimer = setTimeout(settle, 200);
+        },
+        { passive: true },
+    );
 
-    viewport.addEventListener('pointerdown', () => { dragging = true; stop(); });
-    window.addEventListener('pointerup', () => { dragging = false; start(); });
-    window.addEventListener('pointercancel', () => { dragging = false; start(); });
-    gallery.addEventListener('keydown', () => { keyboardInteracting = true; stop(); });
-    gallery.addEventListener('focusout', () => requestAnimationFrame(() => {
-        if (!gallery.contains(document.activeElement)) {
-            keyboardInteracting = false;
-            start();
-        }
-    }));
+    viewport.addEventListener('pointerdown', () => {
+        dragging = true;
+        stop();
+    });
+    window.addEventListener('pointerup', () => {
+        dragging = false;
+        start();
+    });
+    window.addEventListener('pointercancel', () => {
+        dragging = false;
+        start();
+    });
+    gallery.addEventListener('keydown', () => {
+        keyboardInteracting = true;
+        stop();
+    });
+    gallery.addEventListener('focusout', () =>
+        requestAnimationFrame(() => {
+            if (!gallery.contains(document.activeElement)) {
+                keyboardInteracting = false;
+                start();
+            }
+        }),
+    );
     document.addEventListener('visibilitychange', start);
     reducedMotion.addEventListener('change', refresh);
     window.addEventListener('resize', refresh);
     if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting;
-            start();
-        }, { threshold: 0.1 });
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                visible = entry.isIntersecting;
+                start();
+            },
+            { threshold: 0.1 },
+        );
         observer.observe(gallery);
     } else visible = true;
     refresh();
@@ -386,13 +456,81 @@ if (gallery) {
 /* Reveal only when supported; without JS all content remains visible. */
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const items = Array.from(document.querySelectorAll('.reveal-item'));
-    const observer = new IntersectionObserver((entries, currentObserver) => {
-        entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add('is-visible');
-            currentObserver.unobserve(entry.target);
-        });
-    }, { threshold: 0.08 });
+    // Siblings (e.g. product cards) appear one after another instead of all at once.
+    items.forEach((item) => {
+        const siblings = Array.from(item.parentElement?.children ?? []).filter((el) =>
+            el.classList.contains('reveal-item'),
+        );
+        const index = siblings.indexOf(item);
+        if (index > 0) item.style.setProperty('--reveal-delay', `${Math.min(index, 4) * 90}ms`);
+    });
+    const observer = new IntersectionObserver(
+        (entries, currentObserver) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-visible');
+                currentObserver.unobserve(entry.target);
+            });
+        },
+        { threshold: 0.08 },
+    );
     items.forEach((item) => observer.observe(item));
     document.documentElement.classList.add('js-reveal-ready');
+}
+
+/* WhatsApp invite bubble: appears once the visitor has scrolled past the hero and
+   stopped scrolling, hides again while scrolling, and stays closed for the rest of
+   the browser session once dismissed. */
+const invite = document.getElementById('wa-invite');
+if (invite) {
+    const STORAGE_KEY = 'sbaj-wa-invite-closed';
+    const closeButton = document.getElementById('wa-invite-close');
+    const hero = document.querySelector('.hero');
+    let dismissed = false;
+    let idleTimer = null;
+
+    try {
+        dismissed = window.sessionStorage.getItem(STORAGE_KEY) === '1';
+    } catch {
+        // Storage can be blocked (e.g. strict privacy mode); the bubble then just reappears next visit.
+    }
+
+    // Over the hero the bubble would cover the slide dots and the scroll hint.
+    const pastHero = () => window.scrollY > (hero?.offsetHeight ?? 0) * 0.6;
+
+    const show = () => {
+        if (!dismissed && pastHero()) invite.classList.add('is-visible');
+    };
+    const hide = () => invite.classList.remove('is-visible');
+    const showAfter = (delay) => {
+        window.clearTimeout(idleTimer);
+        idleTimer = window.setTimeout(show, delay);
+    };
+
+    if (!dismissed) {
+        invite.hidden = false;
+        window.addEventListener(
+            'scroll',
+            () => {
+                if (dismissed) return;
+                hide();
+                showAfter(800);
+            },
+            { passive: true },
+        );
+        showAfter(1200);
+    }
+
+    closeButton?.addEventListener('click', () => {
+        dismissed = true;
+        window.clearTimeout(idleTimer);
+        // Keep keyboard users oriented: move focus to the WhatsApp button before hiding.
+        if (invite.contains(document.activeElement)) document.querySelector('a.whatsapp-fab')?.focus();
+        hide();
+        try {
+            window.sessionStorage.setItem(STORAGE_KEY, '1');
+        } catch {
+            // Ignore: closing still works for this page view.
+        }
+    });
 }
