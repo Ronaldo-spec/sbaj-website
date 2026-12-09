@@ -341,9 +341,8 @@
             </div>
             <div class="wa-confirm-body">
                 <h2 id="wa-confirm-title">Lanjut ke WhatsApp?</h2>
-                <p id="wa-confirm-text">Anda akan diarahkan ke WhatsApp di tab baru untuk mengobrol dengan tim
+                <p id="wa-confirm-text">Anda akan diarahkan membuka link WhatsApp untuk terhubung dengan tim
                     {{ $site['brand_name'] }}.</p>
-                <p class="wa-confirm-number">{{ $waDisplay }}</p>
                 <div class="wa-confirm-actions">
                     <button type="button" class="wa-confirm-no" data-wa-confirm-no>Tidak</button>
                     <a class="wa-confirm-yes" href="https://wa.me/{{ $waNumber }}?text={{ $waMessage }}"
