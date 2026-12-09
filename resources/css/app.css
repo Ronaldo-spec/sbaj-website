@@ -19,7 +19,7 @@
     --divider-h: 42px;
     --divider-fill: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='42' viewBox='0 0 720 42'%3E%3Cpath d='M0 0V19C108 28 204 35 324 35S564 6 720 19V0Z'/%3E%3C/svg%3E");
     --divider-crest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='720' height='42' viewBox='0 0 720 42'%3E%3Cpath d='M0 19C108 28 204 35 324 35S564 6 720 19' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
-    --header-height: 110px;
+    --header-height: 88px;
     --page-gutter: clamp(18px, 4.8vw, 64px);
 }
 
@@ -221,7 +221,7 @@ img {
     position: relative;
     display: inline-flex;
     align-items: center;
-    min-height: 52px;
+    min-height: 44px;
     padding: 0 clamp(11px, 1vw, 15px);
     font:
         600 0.84rem/1 'DM Sans',
@@ -259,7 +259,7 @@ img {
     content: '';
     position: absolute;
     left: 50%;
-    bottom: 6px;
+    bottom: 5px;
     width: 22px;
     height: 2px;
     border-radius: 2px;
@@ -271,7 +271,7 @@ img {
 .nav-ink {
     position: absolute;
     left: 0;
-    bottom: 6px;
+    bottom: 5px;
     width: 0;
     height: 2px;
     border-radius: 2px;
@@ -1495,7 +1495,7 @@ body.menu-open .wa-invite {
 /* Foldables, compact tablets and narrow desktop windows */
 @media (max-width: 1120px) {
     :root {
-        --header-height: 96px;
+        --header-height: 82px;
     }
 
     .brand {
@@ -1584,7 +1584,7 @@ body.menu-open .wa-invite {
 
 @media (max-width: 679px) {
     :root {
-        --header-height: 80px;
+        --header-height: 68px;
         --page-gutter: clamp(16px, 5vw, 28px);
     }
 

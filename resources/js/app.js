@@ -237,7 +237,7 @@ const syncActiveNavigation = () => {
     if (!navigationSections.length) return;
 
     const headerHeight = header?.getBoundingClientRect().height ?? 0;
-    const marker = headerHeight + 2;
+    const marker = headerHeight + (window.innerHeight - headerHeight) * 0.35;
     let activeSection = navigationSections[0];
 
     for (const section of navigationSections) {

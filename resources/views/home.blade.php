@@ -180,7 +180,7 @@
             <div class="container">
                 <img class="gallery-watermark" src="{{ asset('images/logo-384.webp') }}" alt="" aria-hidden="true"
                     loading="lazy">
-                <span class="eyebrow">Dokumentasi</span>
+                <span class="eyebrow">GALERI</span>
                 <div class="section-heading reveal-item">
                     <h2>Dokumentasi Kegiatan</h2>
                     <p>Foto sementara untuk menguji tampilan galeri. Bukan foto usaha klien.</p>
