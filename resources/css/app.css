@@ -1437,7 +1437,7 @@ body.menu-open .wa-invite {
 
 .wa-crab-legs {
     fill: none;
-    stroke: #d65238;
+    stroke: var(--crab-dark, #d65238);
     stroke-width: 3.6;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -1445,17 +1445,17 @@ body.menu-open .wa-invite {
 
 .wa-crab-arm {
     fill: none;
-    stroke: #e35e42;
+    stroke: var(--crab-mid, #e35e42);
     stroke-width: 4.2;
     stroke-linecap: round;
 }
 
 .wa-crab-shell {
-    fill: #ef6b4a;
+    fill: var(--crab-light, #ef6b4a);
 }
 
 .wa-crab-belly {
-    fill: #d65238;
+    fill: var(--crab-dark, #d65238);
     opacity: 0.55;
 }
 
@@ -1521,6 +1521,303 @@ body.menu-open .wa-invite {
 
     94% {
         transform: scaleY(0.12);
+    }
+}
+
+/* WhatsApp confirmation pop-up. The whole card is one underwater scene: the water surface
+   along the top, the question and buttons in the water, crabs on the sand along the bottom. */
+.wa-confirm {
+    width: min(380px, calc(100vw - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    color: var(--ink);
+    background: linear-gradient(180deg, #f1f6fd 0%, #dde8f8 45%, #c6d6f0 100%);
+    box-shadow:
+        0 30px 80px rgba(9, 16, 50, 0.35),
+        0 4px 14px rgba(9, 16, 50, 0.12);
+}
+
+.wa-confirm[open] {
+    animation: wa-confirm-in 0.45s var(--ease);
+}
+
+.wa-confirm.is-closing {
+    animation: wa-confirm-out 0.2s ease forwards;
+}
+
+.wa-confirm::backdrop {
+    background: rgba(9, 16, 50, 0.55);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    animation: wa-backdrop-in 0.3s ease;
+}
+
+.wa-confirm.is-closing::backdrop {
+    animation: wa-backdrop-out 0.2s ease forwards;
+}
+
+.wa-confirm-sea {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.wa-confirm-surface {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 24px;
+}
+
+.sea-surface {
+    animation: sea-surface 6s linear infinite;
+}
+
+.sea-bubble {
+    position: absolute;
+    bottom: 70px;
+    left: 24%;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: inset -1px -1px 0 rgba(29, 39, 117, 0.08);
+    opacity: 0;
+    animation: sea-bubble 4.2s ease-in infinite;
+}
+
+.sea-bubble:nth-of-type(2) {
+    left: 70%;
+    width: 5px;
+    height: 5px;
+    animation-delay: -1.4s;
+}
+
+.sea-bubble:nth-of-type(3) {
+    left: 84%;
+    width: 6px;
+    height: 6px;
+    animation-delay: -2.8s;
+}
+
+.wa-confirm-floor {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100px;
+}
+
+.seaweed path {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: seaweed-sway 3.2s ease-in-out infinite alternate;
+}
+
+.seaweed--front path {
+    animation-duration: 2.6s;
+    animation-delay: -1s;
+}
+
+.wa-confirm-crab {
+    position: absolute;
+    overflow: visible;
+}
+
+/* The bigger crab walks sideways across the sand. */
+.wa-confirm-crab--walk {
+    left: calc(50% - 64px);
+    bottom: 4px;
+    width: 64px;
+    height: 51px;
+    animation: crab-walk 5s ease-in-out infinite alternate;
+}
+
+/* A smaller orange crab next to the shell, bobbing and waving. */
+.wa-confirm-crab--wave {
+    --crab-light: #f59a4f;
+    --crab-mid: #e9853b;
+    --crab-dark: #d4712c;
+    /* Tracks the shell, whose position scales with the pop-up width. */
+    right: calc(42% - 52px);
+    bottom: 6px;
+    width: 42px;
+    height: 34px;
+    animation: crab-bob 1.4s ease-in-out infinite alternate;
+}
+
+.wa-confirm-crab--wave .wa-crab-claw {
+    animation-duration: 0.5s;
+}
+
+/* Top padding clears the water surface, bottom padding leaves the sand and crabs free. */
+.wa-confirm-body {
+    position: relative;
+    z-index: 1;
+    padding: 40px 26px 90px;
+    text-align: center;
+}
+
+.wa-confirm-body h2 {
+    margin: 0;
+    color: var(--blue);
+    font:
+        600 1.5rem/1.2 'Fraunces',
+        Georgia,
+        serif;
+}
+
+/* Darker than --muted so the text stays readable on the blue water. */
+.wa-confirm-body p {
+    margin: 8px 0 0;
+    color: #3d4867;
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+.wa-confirm-body .wa-confirm-number {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    color: var(--blue);
+    background: rgba(255, 255, 255, 0.75);
+    font-weight: 700;
+    font-size: 0.86rem;
+    letter-spacing: 0.02em;
+}
+
+.wa-confirm-actions {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.wa-confirm-no,
+.wa-confirm-yes {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font:
+        700 0.92rem/1 'DM Sans',
+        system-ui,
+        sans-serif;
+    cursor: pointer;
+    transition:
+        background-color var(--dur-fast) var(--ease),
+        color var(--dur-fast) var(--ease),
+        translate var(--dur-fast) var(--ease);
+}
+
+.wa-confirm-no {
+    color: var(--blue);
+    background: rgba(255, 255, 255, 0.7);
+    border: 1.5px solid rgba(29, 39, 117, 0.2);
+}
+
+.wa-confirm-no:hover {
+    background: #fff;
+}
+
+.wa-confirm-yes {
+    color: var(--blue);
+    background: var(--accent);
+    box-shadow: 0 8px 18px rgba(214, 150, 50, 0.35);
+}
+
+.wa-confirm-yes:hover {
+    background: #f6c97f;
+}
+
+.wa-confirm-no:active,
+.wa-confirm-yes:active {
+    translate: 0 1px;
+}
+
+@keyframes wa-confirm-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.94);
+    }
+}
+
+@keyframes wa-confirm-out {
+    to {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+    }
+}
+
+@keyframes wa-backdrop-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes wa-backdrop-out {
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes sea-surface {
+    to {
+        transform: translateX(-60px);
+    }
+}
+
+@keyframes sea-bubble {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.6);
+    }
+
+    20% {
+        opacity: 0.85;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-150px) scale(1.15);
+    }
+}
+
+@keyframes seaweed-sway {
+    from {
+        transform: rotate(-5deg);
+    }
+
+    to {
+        transform: rotate(5deg);
+    }
+}
+
+@keyframes crab-walk {
+    from {
+        transform: translateX(-56px);
+    }
+
+    to {
+        transform: translateX(10px);
+    }
+}
+
+@keyframes crab-bob {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-3px);
     }
 }
 
@@ -2004,6 +2301,9 @@ body.menu-open .wa-invite {
     .header-wave-bob,
     .mobile-nav a,
     .wa-crab *,
+    .wa-confirm,
+    .wa-confirm::backdrop,
+    .wa-confirm-sea *,
     .hero-slide.is-active img,
     .scroll-hint svg {
         animation: none;

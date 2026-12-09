@@ -31,7 +31,8 @@
     <a class="skip-link" href="#tentang">Lewati navigasi ke konten utama</a>
     <header class="site-header" id="site-header">
         <div class="nav-shell">
-            <a class="brand" href="#profil" aria-label="Kembali ke bagian atas">
+            {{-- Memuat ulang halaman utama tanpa #bagian di alamat, seperti refresh. --}}
+            <a class="brand" href="{{ url('/') }}" aria-label="{{ $site['brand_name'] }}, muat ulang halaman utama">
                 <img src="{{ asset('images/logo-384.webp') }}" alt="Logo SBAJ Farm" class="brand-logo" width="72"
                     height="72">
                 <span class="brand-rule" aria-hidden="true"></span>
@@ -238,7 +239,7 @@
                     </dl>
                     @if ($waNumber)
                         <a class="contact-cta" href="https://wa.me/{{ $waNumber }}?text={{ $waMessage }}"
-                            target="_blank" rel="noopener noreferrer">
+                            target="_blank" rel="noopener noreferrer" data-wa-link>
                             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path
@@ -256,50 +257,13 @@
     @if (!empty($site['whatsapp_invite']['title']))
         <div class="wa-invite" id="wa-invite" hidden>
             <svg class="wa-crab" viewBox="0 0 100 80" aria-hidden="true" focusable="false">
-                <g class="wa-crab-body">
-                    <g class="wa-crab-legs">
-                        <path d="M29 55 L18 59 L13 67" />
-                        <path d="M31 60 L22 66 L19 73" />
-                        <path d="M35 64 L29 70 L28 76" />
-                        <path d="M71 55 L82 59 L87 67" />
-                        <path d="M69 60 L78 66 L81 73" />
-                        <path d="M65 64 L71 70 L72 76" />
-                    </g>
-                    <g class="wa-crab-claw wa-crab-claw--left">
-                        <path class="wa-crab-arm" d="M31 48 Q21 45 18 35" />
-                        <path class="wa-crab-shell"
-                            d="M18 36 C8 37 3 27 7 17 C9 22 13 24 17 22 L14 15 C21 13 27 22 24 31 C23 34 21 36 18 36Z" />
-                    </g>
-                    <g class="wa-crab-claw wa-crab-claw--right">
-                        <path class="wa-crab-arm" d="M69 48 Q79 45 82 35" />
-                        <path class="wa-crab-shell"
-                            d="M82 36 C92 37 97 27 93 17 C91 22 87 24 83 22 L86 15 C79 13 73 22 76 31 C77 34 79 36 82 36Z" />
-                    </g>
-                    <path class="wa-crab-arm" d="M42 40 L40 27 M58 40 L60 27" />
-                    <ellipse class="wa-crab-shell" cx="50" cy="53" rx="25" ry="17" />
-                    <path class="wa-crab-belly" d="M28 57 C33 67 67 67 72 57 C66 63 34 63 28 57Z" />
-                    <ellipse cx="44" cy="44" rx="9" ry="4" fill="#fff" opacity=".22" />
-                    <g class="wa-crab-eye">
-                        <circle cx="40" cy="25" r="6.5" fill="#fff" />
-                        <circle cx="41" cy="26" r="3.3" fill="#1d2775" />
-                        <circle cx="42.2" cy="24.6" r="1.1" fill="#fff" />
-                    </g>
-                    <g class="wa-crab-eye">
-                        <circle cx="60" cy="25" r="6.5" fill="#fff" />
-                        <circle cx="61" cy="26" r="3.3" fill="#1d2775" />
-                        <circle cx="62.2" cy="24.6" r="1.1" fill="#fff" />
-                    </g>
-                    <ellipse cx="36" cy="55" rx="4" ry="2.4" fill="#ffb59a" opacity=".85" />
-                    <ellipse cx="64" cy="55" rx="4" ry="2.4" fill="#ffb59a" opacity=".85" />
-                    <path d="M45 55 Q50 60 55 55" fill="none" stroke="#1d2775" stroke-width="2"
-                        stroke-linecap="round" />
-                </g>
+                @include('partials.crab')
             </svg>
             <div class="wa-bubble">
                 {{-- Tanpa nomor WhatsApp, <a> tanpa href tidak bisa diklik (mode demo). --}}
                 <a class="wa-bubble-body"
                     @if ($waNumber) href="https://wa.me/{{ $waNumber }}?text={{ $waMessage }}" target="_blank"
-                    rel="noopener noreferrer" @endif>
+                    rel="noopener noreferrer" data-wa-link @endif>
                     <strong>{{ $site['whatsapp_invite']['title'] }}</strong>
                     @if (!empty($site['whatsapp_invite']['text']))
                         <span>{{ $site['whatsapp_invite']['text'] }}</span>
@@ -317,13 +281,76 @@
     @endif
     @if ($waNumber)
         <a class="whatsapp-fab" href="https://wa.me/{{ $waNumber }}?text={{ $waMessage }}" target="_blank"
-            rel="noopener noreferrer" aria-label="Hubungi melalui WhatsApp" title="Hubungi melalui WhatsApp">
+            rel="noopener noreferrer" aria-label="Hubungi melalui WhatsApp" title="Hubungi melalui WhatsApp"
+            data-wa-link>
             <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
                 <path
                     d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"
                     stroke-linecap="round" stroke-linejoin="round" />
             </svg>
         </a>
+
+        {{-- Konfirmasi sebelum membuka WhatsApp di tab baru. Tanpa JavaScript, tautan WhatsApp langsung terbuka. --}}
+        <dialog class="wa-confirm" id="wa-confirm" aria-labelledby="wa-confirm-title"
+            aria-describedby="wa-confirm-text">
+            {{-- Latar dasar laut di belakang teks dan tombol: permukaan air di atas, pasir di bawah. --}}
+            <div class="wa-confirm-sea" aria-hidden="true">
+                <svg class="wa-confirm-surface" viewBox="0 0 360 24" preserveAspectRatio="xMidYMin slice"
+                    focusable="false">
+                    <g class="sea-surface">
+                        <path fill="#f7f9fd"
+                            d="M0 0 L0 16 q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 L420 0 Z" />
+                        <path fill="none" stroke="#f2b85b" stroke-width="2"
+                            d="M0 16 q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" />
+                    </g>
+                </svg>
+                <span class="sea-bubble"></span>
+                <span class="sea-bubble"></span>
+                <span class="sea-bubble"></span>
+                <svg class="wa-confirm-floor" viewBox="0 0 360 100" preserveAspectRatio="xMidYMax slice"
+                    focusable="false">
+                    <g class="seaweed seaweed--back" fill="#5aae9d">
+                        <path d="M18 96 C8 70 30 52 16 18 C30 42 36 68 26 96 Z" />
+                        <path d="M342 96 C352 72 332 54 344 26 C328 48 324 72 334 96 Z" />
+                    </g>
+                    <g class="seaweed seaweed--front" fill="#2f8a7d">
+                        <path d="M30 98 C22 78 42 62 32 36 C44 56 48 78 38 98 Z" />
+                        <path d="M328 98 C336 80 318 66 326 44 C314 62 312 80 320 98 Z" />
+                    </g>
+                    <path fill="#f3e4c6" d="M0 78 C70 70 130 76 190 76 S300 68 360 74 V100 H0 Z" />
+                    <g fill="#e3cfa6">
+                        <circle cx="70" cy="88" r="1.6" />
+                        <circle cx="150" cy="93" r="1.3" />
+                        <circle cx="205" cy="86" r="1.5" />
+                        <circle cx="300" cy="94" r="1.4" />
+                    </g>
+                    <g transform="translate(262 76)">
+                        <path fill="#f6c4a6" stroke="#e0957a" stroke-width="1.2"
+                            d="M0 12 C-2 2 4 -6 12 -6 S26 2 24 12 Q12 16 0 12 Z" />
+                        <path fill="none" stroke="#e0957a" stroke-width="1" stroke-linecap="round"
+                            d="M12 13 V-5 M6 12.5 L4 -2 M18 12.5 L20 -2" />
+                        <path fill="#f6c4a6" stroke="#e0957a" stroke-width="1.2" d="M8 12 h8 v3 h-8 Z" />
+                    </g>
+                </svg>
+                <svg class="wa-confirm-crab wa-confirm-crab--walk" viewBox="0 0 100 80" focusable="false">
+                    @include('partials.crab')
+                </svg>
+                <svg class="wa-confirm-crab wa-confirm-crab--wave" viewBox="0 0 100 80" focusable="false">
+                    @include('partials.crab')
+                </svg>
+            </div>
+            <div class="wa-confirm-body">
+                <h2 id="wa-confirm-title">Lanjut ke WhatsApp?</h2>
+                <p id="wa-confirm-text">Anda akan diarahkan ke WhatsApp di tab baru untuk mengobrol dengan tim
+                    {{ $site['brand_name'] }}.</p>
+                <p class="wa-confirm-number">{{ $waDisplay }}</p>
+                <div class="wa-confirm-actions">
+                    <button type="button" class="wa-confirm-no" data-wa-confirm-no>Tidak</button>
+                    <a class="wa-confirm-yes" href="https://wa.me/{{ $waNumber }}?text={{ $waMessage }}"
+                        target="_blank" rel="noopener noreferrer" autofocus data-wa-confirm-yes>Ya, lanjutkan</a>
+                </div>
+            </div>
+        </dialog>
     @else
         <span class="whatsapp-fab is-disabled" aria-label="WhatsApp belum dikonfigurasi"
             title="Isi nomor WhatsApp di config/website.php">

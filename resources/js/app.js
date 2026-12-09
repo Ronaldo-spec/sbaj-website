@@ -504,21 +504,14 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
 }
 
 /* WhatsApp invite bubble: appears once the visitor has scrolled past the hero and
-   stopped scrolling, hides again while scrolling, and stays closed for the rest of
-   the browser session once dismissed. */
+   stopped scrolling, and hides again while scrolling. Closing it lasts for the current
+   page view only, so a refresh brings it back. */
 const invite = document.getElementById('wa-invite');
 if (invite) {
-    const STORAGE_KEY = 'sbaj-wa-invite-closed';
     const closeButton = document.getElementById('wa-invite-close');
     const hero = document.querySelector('.hero');
     let dismissed = false;
     let idleTimer = null;
-
-    try {
-        dismissed = window.sessionStorage.getItem(STORAGE_KEY) === '1';
-    } catch {
-        // Storage can be blocked (e.g. strict privacy mode); the bubble then just reappears next visit.
-    }
 
     // Over the hero the bubble would cover the slide dots and the scroll hint.
     const pastHero = () => window.scrollY > (hero?.offsetHeight ?? 0) * 0.6;
@@ -532,19 +525,17 @@ if (invite) {
         idleTimer = window.setTimeout(show, delay);
     };
 
-    if (!dismissed) {
-        invite.hidden = false;
-        window.addEventListener(
-            'scroll',
-            () => {
-                if (dismissed) return;
-                hide();
-                showAfter(800);
-            },
-            { passive: true },
-        );
-        showAfter(1200);
-    }
+    invite.hidden = false;
+    window.addEventListener(
+        'scroll',
+        () => {
+            if (dismissed) return;
+            hide();
+            showAfter(800);
+        },
+        { passive: true },
+    );
+    showAfter(1200);
 
     closeButton?.addEventListener('click', () => {
         dismissed = true;
@@ -552,10 +543,53 @@ if (invite) {
         // Keep keyboard users oriented: move focus to the WhatsApp button before hiding.
         if (invite.contains(document.activeElement)) document.querySelector('a.whatsapp-fab')?.focus();
         hide();
-        try {
-            window.sessionStorage.setItem(STORAGE_KEY, '1');
-        } catch {
-            // Ignore: closing still works for this page view.
+    });
+}
+
+/* Ask before leaving for WhatsApp. "Ya" is a real link that opens the chat in a new tab;
+   "Tidak", Esc or a click outside closes the pop-up and the visitor stays on the page.
+   Without JavaScript or <dialog> support, WhatsApp links simply open as before. */
+const waDialog = document.getElementById('wa-confirm');
+if (waDialog && typeof waDialog.showModal === 'function') {
+    const confirmLink = waDialog.querySelector('[data-wa-confirm-yes]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let closeTimer = null;
+
+    const finishClose = () => {
+        window.clearTimeout(closeTimer);
+        waDialog.classList.remove('is-closing');
+        if (waDialog.open) waDialog.close();
+    };
+
+    const closeDialog = () => {
+        if (!waDialog.open || waDialog.classList.contains('is-closing')) return;
+        if (reducedMotion.matches) {
+            finishClose();
+            return;
         }
+        waDialog.classList.add('is-closing');
+        closeTimer = window.setTimeout(finishClose, 200);
+    };
+
+    document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[data-wa-link]');
+        // Ctrl/Cmd/Shift-click already says "open elsewhere", so let the browser handle it.
+        if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        finishClose();
+        confirmLink.href = link.href;
+        waDialog.showModal();
+    });
+
+    // The link opens WhatsApp in a new tab by itself; only the pop-up needs closing.
+    confirmLink.addEventListener('click', closeDialog);
+    waDialog.querySelector('[data-wa-confirm-no]')?.addEventListener('click', closeDialog);
+    waDialog.addEventListener('cancel', (event) => {
+        event.preventDefault();
+        closeDialog();
+    });
+    // A click on the dimmed backdrop lands on the <dialog> element itself.
+    waDialog.addEventListener('click', (event) => {
+        if (event.target === waDialog) closeDialog();
     });
 }
