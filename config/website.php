@@ -38,8 +38,9 @@ return [
         ['image' => 'images/gallery/penyortiran-kepiting.webp', 'alt' => 'Tim SBAJ Farm memilah kepiting di atas boks styrofoam', 'caption' => 'Penyortiran kepiting', 'position' => '50% 40%'],
     ],
 
-    // Slideshow paling atas. 'role' (opsional) menampilkan nama + garis gelombang + jabatan;
-    // 'position' / 'mobile_position' = bagian foto yang dijaga tetap terlihat saat dipotong.
+    // Slideshow paling atas. 'role' (opsional) menampilkan nama + garis gelombang + jabatan.
+    // Semua foto berukuran sama (1920x1440, 4:3) dan memakai 'position' yang sama, agar bingkai
+    // tidak bergeser saat slide berganti. 'position' = bagian foto yang tetap terlihat saat dipotong.
     // Caption slide 2 dan 3 masih draf: sesuaikan bila perlu.
     'hero_slides' => [
         [
@@ -47,21 +48,21 @@ return [
             'alt' => 'Henokh, pendiri SBAJ Farm, memegang seekor kepiting besar dengan kedua tangan',
             'title' => 'Henokh',
             'role' => 'SBAJ Founder',
-            'position' => 'center 30%',
+            'position' => 'center 35%',
         ],
         [
             'image' => 'images/hero/henokh-kepiting-boks.webp',
             'alt' => 'Henokh tersenyum di belakang boks styrofoam berisi kepiting',
             'title' => 'Kepiting Besar dan Berkualitas',
             'subtitle' => 'Dipilih dan ditangani langsung oleh tim SBAJ Farm.',
-            'position' => 'center 28%',
+            'position' => 'center 35%',
         ],
         [
             'image' => 'images/hero/henokh-kepiting-besar.webp',
             'alt' => 'Henokh menunjukkan seekor kepiting besar di depan tumpukan boks styrofoam',
             'title' => 'Mitra Pasokan Kepiting Anda',
             'subtitle' => 'Hubungi kami untuk informasi pasokan dan ketersediaan.',
-            'position' => 'center 32%',
+            'position' => 'center 35%',
         ],
     ],
 ];
