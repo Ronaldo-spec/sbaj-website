@@ -2372,43 +2372,21 @@ body.menu-open .wa-invite {
 }
 
 /* Wide desktop screens: a 4:3 photo stretched to cover would lose a third of its height and
-   feel too close. Show it whole at full height, centred, with its left and right edges fading
-   into an enlarged copy of the same photo (no blur). */
+   feel too close. Show the photo whole and unaltered at full height, centred; the hero's
+   background colour fills the space on either side. */
 @media (min-width: 1121px) and (min-aspect-ratio: 3/2) and (min-height: 521px) {
-    .hero-slide::before {
-        content: '';
-        position: absolute;
-        z-index: 0;
-        inset: 0;
-        background-image: var(--hero-image);
-        background-size: cover;
-        background-position: var(--hero-position, center);
-        pointer-events: none;
-    }
-
     .hero-slide img {
         position: absolute;
         inset: 0;
-        z-index: 1;
         width: auto;
         max-width: 100%;
         height: 100%;
         margin: 0 auto;
-        -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-        mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
     }
 
     .hero-slide.is-active img {
         animation: none;
         transform: none;
-    }
-
-    .hero-shade {
-        z-index: 2;
-    }
-
-    .hero-caption {
-        z-index: 3;
     }
 }
 
