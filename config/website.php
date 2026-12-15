@@ -39,26 +39,26 @@ return [
     ],
 
     // Slideshow paling atas. 'role' (opsional) menampilkan nama + garis gelombang + jabatan.
-    // Semua foto berukuran sama (1920x1440, 4:3) dan memakai 'position' yang sama, agar bingkai
+    // Semua foto berukuran sama (2000x1500, 4:3) dan memakai 'position' yang sama, agar bingkai
     // tidak bergeser saat slide berganti. 'position' = bagian foto yang tetap terlihat saat dipotong.
     // Caption slide 2 dan 3 masih draf: sesuaikan bila perlu.
     'hero_slides' => [
         [
-            'image' => 'images/hero/henokh-founder.webp',
+            'image' => 'images/hero/henokh-founder.jpg',
             'alt' => 'Henokh, pendiri SBAJ Farm, memegang seekor kepiting besar dengan kedua tangan',
             'title' => 'Henokh',
             'role' => 'SBAJ Founder',
             'position' => 'center 35%',
         ],
         [
-            'image' => 'images/hero/henokh-kepiting-boks.webp',
+            'image' => 'images/hero/henokh-kepiting-boks.jpg',
             'alt' => 'Henokh tersenyum di belakang boks styrofoam berisi kepiting',
             'title' => 'Kepiting Besar dan Berkualitas',
             'subtitle' => 'Dipilih dan ditangani langsung oleh tim SBAJ Farm.',
             'position' => 'center 35%',
         ],
         [
-            'image' => 'images/hero/henokh-kepiting-besar.webp',
+            'image' => 'images/hero/henokh-kepiting-besar.jpg',
             'alt' => 'Henokh menunjukkan seekor kepiting besar di depan tumpukan boks styrofoam',
             'title' => 'Mitra Pasokan Kepiting Anda',
             'subtitle' => 'Hubungi kami untuk informasi pasokan dan ketersediaan.',
