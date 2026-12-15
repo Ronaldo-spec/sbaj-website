@@ -38,27 +38,30 @@ return [
         ['image' => 'images/gallery/penyortiran-kepiting.webp', 'alt' => 'Tim SBAJ Farm memilah kepiting di atas boks styrofoam', 'caption' => 'Penyortiran kepiting', 'position' => '50% 40%'],
     ],
 
+    // Slideshow paling atas. 'role' (opsional) menampilkan nama + garis gelombang + jabatan;
+    // 'position' / 'mobile_position' = bagian foto yang dijaga tetap terlihat saat dipotong.
+    // Caption slide 2 dan 3 masih draf: sesuaikan bila perlu.
     'hero_slides' => [
         [
-            'image' => 'images/hero/hero-01.webp',
-            'alt' => 'Ilustrasi fotografis kepiting di area budidaya',
-            'title' => 'Mengenal Budidaya Kepiting',
-            'subtitle' => 'Visual demonstrasi — bukan foto usaha klien',
-            'position' => 'center 51%',
+            'image' => 'images/hero/henokh-founder.webp',
+            'alt' => 'Henokh, pendiri SBAJ Farm, memegang seekor kepiting besar dengan kedua tangan',
+            'title' => 'Henokh',
+            'role' => 'SBAJ Founder',
+            'position' => 'center 30%',
         ],
         [
-            'image' => 'images/hero/hero-02.webp',
-            'alt' => 'Ilustrasi area tambak dan perairan pesisir',
-            'title' => 'Lingkungan Perairan Pesisir',
-            'subtitle' => 'Dokumentasi asli lokasi akan ditambahkan nanti',
-            'position' => 'center center',
+            'image' => 'images/hero/henokh-kepiting-boks.webp',
+            'alt' => 'Henokh tersenyum di belakang boks styrofoam berisi kepiting',
+            'title' => 'Kepiting Besar dan Berkualitas',
+            'subtitle' => 'Dipilih dan ditangani langsung oleh tim SBAJ Farm.',
+            'position' => 'center 28%',
         ],
         [
-            'image' => 'images/hero/hero-03.webp',
-            'alt' => 'Ilustrasi proses penanganan dan sortir kepiting',
-            'title' => 'Penanganan Hasil Budidaya',
-            'subtitle' => 'Contoh caption dengan animasi fade-up',
-            'position' => 'center center',
+            'image' => 'images/hero/henokh-kepiting-besar.webp',
+            'alt' => 'Henokh menunjukkan seekor kepiting besar di depan tumpukan boks styrofoam',
+            'title' => 'Mitra Pasokan Kepiting Anda',
+            'subtitle' => 'Hubungi kami untuk informasi pasokan dan ketersediaan.',
+            'position' => 'center 32%',
         ],
     ],
 ];

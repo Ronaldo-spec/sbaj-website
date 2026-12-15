@@ -96,7 +96,13 @@
                     <div class="hero-shade" aria-hidden="true"></div>
                     @if (!empty($slide['title']) || !empty($slide['subtitle']))
                         <div class="hero-caption">
-                            @if (!empty($slide['title']))
+                            @if (!empty($slide['title']) && !empty($slide['role']))
+                                @if ($loop->first)
+                                    <h1 class="hero-person">@include('partials.hero-person')</h1>
+                                @else
+                                    <h2 class="hero-person">@include('partials.hero-person')</h2>
+                                @endif
+                            @elseif (!empty($slide['title']))
                                 @if ($loop->first)
                                     <h1>{{ $slide['title'] }}</h1>
                                 @else
