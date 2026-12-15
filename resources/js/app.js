@@ -5,11 +5,10 @@ if (carousel) {
     const slides = Array.from(carousel.querySelectorAll('[data-slide]'));
     const dots = Array.from(carousel.querySelectorAll('[data-slide-to]'));
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const INTERVAL_MS = 5500;
+    const INTERVAL_MS = 4000;
     let activeIndex = 0;
     let intervalId = null;
     let carouselVisible = true;
-    let pointerInside = false;
     let touchStart = null;
 
     const showSlide = (nextIndex) => {
@@ -44,8 +43,8 @@ if (carousel) {
             reducedMotion.matches ||
             document.hidden ||
             !carouselVisible ||
-            pointerInside ||
-            (carousel.contains(document.activeElement) && document.activeElement !== document.body)
+            /* Pause only while a keyboard user is inside the slideshow, not after a mouse click on a dot. */
+            (carousel.contains(document.activeElement) && document.activeElement.matches(':focus-visible'))
         )
             return;
         intervalId = window.setInterval(() => showSlide(activeIndex + 1), INTERVAL_MS);
@@ -84,14 +83,6 @@ if (carousel) {
 
     carousel.addEventListener('touchcancel', () => {
         touchStart = null;
-    });
-    carousel.addEventListener('mouseenter', () => {
-        pointerInside = true;
-        stopAutoSlide();
-    });
-    carousel.addEventListener('mouseleave', () => {
-        pointerInside = false;
-        startAutoSlide();
     });
     carousel.addEventListener('focusin', stopAutoSlide);
     carousel.addEventListener('focusout', () => window.requestAnimationFrame(startAutoSlide));

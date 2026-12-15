@@ -568,6 +568,10 @@ img {
     object-fit: cover;
     object-position: var(--hero-position, center);
     transform: scale(1.06);
+    /* Optional per-slide 'shift' (config): moves the photo right by that share of its width,
+       enlarged just enough that no gap opens on the left. */
+    translate: calc(var(--hero-shift, 0) * 100%) 0;
+    scale: calc(1 + 2 * var(--hero-shift, 0));
 }
 
 /* Slow zoom while a slide is shown. The end scale equals the idle scale above, so a
@@ -2355,6 +2359,8 @@ body.menu-open .wa-invite {
         height: 100%;
         object-fit: contain;
         object-position: center;
+        translate: none;
+        scale: none;
     }
 
     .hero-shade {

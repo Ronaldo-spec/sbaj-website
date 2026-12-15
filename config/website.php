@@ -56,6 +56,7 @@ return [
             'title' => 'Kepiting Besar dan Berkualitas',
             'subtitle' => 'Dipilih dan ditangani langsung oleh tim SBAJ Farm.',
             'position' => 'center 65%',
+            'shift' => 0.06, // geser foto ke kanan 6% agar objek tidak tertimpa teks
         ],
         [
             'image' => 'images/hero/henokh-kepiting-besar.jpg',
@@ -63,6 +64,7 @@ return [
             'title' => 'Mitra Pasokan Kepiting Anda',
             'subtitle' => 'Hubungi kami untuk informasi pasokan dan ketersediaan.',
             'position' => 'center 65%',
+            'shift' => 0.06, // geser foto ke kanan 6% agar objek tidak tertimpa teks
         ],
     ],
 ];

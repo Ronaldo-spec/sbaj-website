@@ -90,7 +90,7 @@
             @foreach ($site['hero_slides'] as $slide)
                 <article class="hero-slide {{ $loop->first ? 'is-active' : '' }}" data-slide
                     aria-hidden="{{ $loop->first ? 'false' : 'true' }}"
-                    style="--hero-image: url('{{ asset($slide['image']) }}'); --hero-position: {{ $slide['position'] }}; --hero-mobile-position: {{ $slide['mobile_position'] ?? $slide['position'] }}">
+                    style="--hero-image: url('{{ asset($slide['image']) }}'); --hero-position: {{ $slide['position'] }}; --hero-mobile-position: {{ $slide['mobile_position'] ?? $slide['position'] }}; --hero-shift: {{ $slide['shift'] ?? 0 }}">
                     <img src="{{ asset($slide['image']) }}" alt="{{ $slide['alt'] }}"
                         @if ($loop->first) fetchpriority="high" @endif>
                     <div class="hero-shade" aria-hidden="true"></div>
