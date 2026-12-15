@@ -91,7 +91,9 @@
                 <article class="hero-slide {{ $loop->first ? 'is-active' : '' }}" data-slide
                     aria-hidden="{{ $loop->first ? 'false' : 'true' }}"
                     style="--hero-image: url('{{ asset($slide['image']) }}'); --hero-position: {{ $slide['position'] }}; --hero-mobile-position: {{ $slide['mobile_position'] ?? $slide['position'] }}">
-                    <img src="{{ asset($slide['image']) }}" alt="{{ $slide['alt'] }}"
+                    {{-- Salinan blur tipis untuk efek fokus di desktop lebar (file sama, tidak diunduh dua kali). --}}
+                    <img class="hero-photo-blur" src="{{ asset($slide['image']) }}" alt="" aria-hidden="true">
+                    <img class="hero-photo" src="{{ asset($slide['image']) }}" alt="{{ $slide['alt'] }}"
                         @if ($loop->first) fetchpriority="high" @endif>
                     <div class="hero-shade" aria-hidden="true"></div>
                     @if (!empty($slide['title']) || !empty($slide['subtitle']))

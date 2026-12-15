@@ -2371,19 +2371,25 @@ body.menu-open .wa-invite {
     }
 }
 
+/* Only used on wide desktops (below), as the soft-focus layer under the sharp photo. */
+.hero-slide .hero-photo-blur {
+    display: none;
+}
+
 /* Wide desktop screens: a 4:3 photo stretched to cover would lose a third of its height and
-   feel too close. Show it at full height instead, centred, with soft edges over a blurred copy. */
+   feel too close. Show it whole at full height. Behind it, an enlarged copy with a thin blur
+   fills the sides; the photo's own edges soften (lightly blurred copy, then transparent), so
+   the subject in the middle stays in focus. */
 @media (min-width: 1121px) and (min-aspect-ratio: 3/2) and (min-height: 521px) {
     .hero-slide::before {
         content: '';
         position: absolute;
         z-index: 0;
-        inset: -32px;
+        inset: -16px;
         background-image: var(--hero-image);
-        background-color: var(--blue-deep);
         background-size: cover;
         background-position: var(--hero-position, center);
-        filter: blur(30px) brightness(0.55);
+        filter: blur(8px) brightness(0.9);
         pointer-events: none;
     }
 
@@ -2396,8 +2402,23 @@ body.menu-open .wa-invite {
         height: 100%;
         margin: 0 auto;
         object-fit: cover;
-        -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-        mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    }
+
+    .hero-slide.is-active img {
+        animation: none;
+        transform: none;
+    }
+
+    .hero-slide .hero-photo-blur {
+        display: block;
+        filter: blur(4px);
+        -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+        mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+    }
+
+    .hero-slide .hero-photo {
+        -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+        mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
     }
 
     .hero-shade {
