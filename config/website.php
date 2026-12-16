@@ -44,14 +44,14 @@ return [
     // Caption slide 2 dan 3 masih draf: sesuaikan bila perlu.
     'hero_slides' => [
         [
-            'image' => 'images/hero/henokh-founder.jpg',
+            'image' => 'images/hero/henokh-founder.webp',
             'alt' => 'Henokh, pendiri SBAJ Farm, memegang seekor kepiting besar dengan kedua tangan',
             'title' => 'Henokh',
             'role' => 'SBAJ Founder',
             'position' => 'center 65%',
         ],
         [
-            'image' => 'images/hero/henokh-kepiting-boks.jpg',
+            'image' => 'images/hero/henokh-kepiting-boks.webp',
             'alt' => 'Henokh tersenyum di belakang boks styrofoam berisi kepiting',
             'title' => 'Kepiting Besar dan Berkualitas',
             'subtitle' => 'Dipilih dan ditangani langsung oleh tim SBAJ Farm.',
@@ -59,7 +59,7 @@ return [
             'shift' => 0.06, // geser foto ke kanan 6% agar objek tidak tertimpa teks
         ],
         [
-            'image' => 'images/hero/henokh-kepiting-besar.jpg',
+            'image' => 'images/hero/henokh-kepiting-besar.webp',
             'alt' => 'Henokh menunjukkan seekor kepiting besar di depan tumpukan boks styrofoam',
             'title' => 'Mitra Pasokan Kepiting Anda',
             'subtitle' => 'Hubungi kami untuk informasi pasokan dan ketersediaan.',
