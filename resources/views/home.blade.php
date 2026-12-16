@@ -8,7 +8,7 @@
     <meta name="description"
         content="Website demonstrasi budidaya dan pemasok kepiting. Konten bisnis akan dilengkapi setelah verifikasi klien.">
     <title>{{ $site['brand_name'] }} | Budidaya & Supplier Kepiting</title>
-    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ asset('images/favicon-48.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     {{-- Keep skip navigation accessible but visually hidden, even before Vite CSS loads. --}}
     <style>
@@ -90,9 +90,13 @@
             @foreach ($site['hero_slides'] as $slide)
                 <article class="hero-slide {{ $loop->first ? 'is-active' : '' }}" data-slide
                     aria-hidden="{{ $loop->first ? 'false' : 'true' }}"
-                    style="--hero-image: url('{{ asset($slide['image']) }}'); --hero-position: {{ $slide['position'] }}; --hero-mobile-position: {{ $slide['mobile_position'] ?? $slide['position'] }}; --hero-shift: {{ $slide['shift'] ?? 0 }}">
-                    <img src="{{ asset($slide['image']) }}" alt="{{ $slide['alt'] }}"
-                        @if ($loop->first) fetchpriority="high" @endif>
+                    style="@if ($loop->first) --hero-image: url('{{ asset($slide['image']) }}'); @endif --hero-position: {{ $slide['position'] }}; --hero-mobile-position: {{ $slide['mobile_position'] ?? $slide['position'] }}; --hero-shift: {{ $slide['shift'] ?? 0 }}">
+                    @if ($loop->first)
+                        <img src="{{ asset($slide['image']) }}" alt="{{ $slide['alt'] }}" fetchpriority="high">
+                    @else
+                        {{-- Foto slide berikutnya baru diunduh setelah halaman selesai dimuat (lihat app.js). --}}
+                        <img data-src="{{ asset($slide['image']) }}" alt="{{ $slide['alt'] }}">
+                    @endif
                     <div class="hero-shade" aria-hidden="true"></div>
                     @if (!empty($slide['title']) || !empty($slide['subtitle']))
                         <div class="hero-caption">

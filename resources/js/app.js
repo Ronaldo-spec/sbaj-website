@@ -11,10 +11,21 @@ if (carousel) {
     let carouselVisible = true;
     let touchStart = null;
 
+    /* Photos after the first slide are fetched only once the page has loaded,
+       so the first photo does not share the connection with them. */
+    const loadSlideImage = (slide) => {
+        const img = slide.querySelector('img[data-src]');
+        if (!img) return;
+        slide.style.setProperty('--hero-image', `url('${img.dataset.src}')`);
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+    };
+
     const showSlide = (nextIndex) => {
         if (!slides.length) return;
         const index = ((nextIndex % slides.length) + slides.length) % slides.length;
         if (index === activeIndex) return;
+        loadSlideImage(slides[index]);
         activeIndex = index;
 
         slides.forEach((slide, i) => {
@@ -30,6 +41,9 @@ if (carousel) {
             else dot.removeAttribute('aria-current');
         });
     };
+
+    if (document.readyState === 'complete') slides.forEach(loadSlideImage);
+    else window.addEventListener('load', () => slides.forEach(loadSlideImage), { once: true });
 
     const stopAutoSlide = () => {
         if (intervalId !== null) window.clearInterval(intervalId);
